@@ -8,10 +8,12 @@ from controllers.parking_record_controller import parking_record_bp
 from controllers.rate_policy_controller import rate_policy_bp
 from controllers.user_controller import user_bp
 from models.user import get_user_by_id, get_role_by_id
+from init_db import init_db
 
 
 app = Flask(__name__)
-
+# 啟動時自動初始化資料庫
+init_db()
 # UC8：Session 登入狀態設定
 app.secret_key = os.environ.get("FLASK_SECRET_KEY") or os.urandom(32)
 
