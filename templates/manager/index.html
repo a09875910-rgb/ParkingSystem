@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>停車場管理員首頁</title>
+</head>
+<body>
+    <h1>停車場管理員首頁</h1>
+    <p>登入成功！歡迎使用停車場管理系統。</p>
+
+    <ul>
+        <li><a href="/parking-records">停車紀錄管理</a></li>
+        <li><a href="/rate-management">停車費率管理</a></li>
+        <li><a href="/vehicle-management">車輛管理</a></li>
+    </ul>
+
+    <button onclick="logout()">登出</button>
+
+    <script>
+        async function logout() {
+            await fetch("/api/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+
+            window.location.href = "/login";
+        }
+    </script>
+</body>
+</html>

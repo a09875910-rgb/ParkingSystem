@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>查詢繳費紀錄</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>查詢繳費紀錄</h1>
+
+        <div class="search-box">
+            <label for="plateNumber">請輸入車牌號碼</label>
+            <input
+                type="text"
+                id="plateNumber"
+                placeholder="例如：ABC-1234"
+            >
+
+            <button id="searchBtn">查詢紀錄</button>
+        </div>
+
+        <p id="message"></p>
+
+        <div id="historyResult"></div>
+
+        <a href="/">返回首頁</a>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/payment_history.js') }}"></script>
+
+    <script>
+    // 讀取網址中的車牌號碼
+    const params = new URLSearchParams(window.location.search);
+    const plateNumber = params.get("plate_number");
+
+    if (plateNumber) {
+        // 自動填入車牌
+        document.getElementById("plateNumber").value = plateNumber;
+
+        // 自動觸發查詢
+        document.getElementById("searchBtn").click();
+    }
+</script>
+
+</body>
+</html>

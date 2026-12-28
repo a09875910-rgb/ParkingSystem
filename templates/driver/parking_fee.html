@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>查詢停車費 - 智慧停車系統</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>智慧停車系統</h1>
+        <h2>查詢停車費</h2>
+
+        <div class="form-group">
+            <label for="plate_number">車牌號碼</label>
+            <input
+                type="text"
+                id="plate_number"
+                placeholder="例如：ABC-1234"
+            >
+        </div>
+
+        <button onclick="queryParkingFee()">
+            查詢停車費
+        </button>
+
+        <div id="result"></div>
+
+        <br>
+
+        <a href="/">返回首頁</a>
+
+    </div>
+
+    <script src="/static/js/parking_fee.js"></script>
+
+<script>
+    // 讀取網址中的車牌號碼
+    const params = new URLSearchParams(window.location.search);
+    const plateNumber = params.get("plate_number");
+
+    // 如果有車牌，就自動填入輸入欄位
+    if (plateNumber) {
+        document.getElementById("plate_number").value = plateNumber;
+
+        // 自動查詢停車費
+        queryParkingFee();
+    }
+</script>
+
+</body>
+</html>

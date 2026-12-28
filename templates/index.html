@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>智慧型車牌辨識和自動繳費系統</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft JhengHei", sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* 左側導覽列 */
+        .sidebar {
+            width: 245px;
+            background: #172554;
+            color: white;
+            padding: 28px 18px;
+            flex-shrink: 0;
+        }
+
+        .sidebar h2 {
+            font-size: 21px;
+            line-height: 1.5;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 14px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* 右側主要內容 */
+        .main-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topbar {
+            background: white;
+            padding: 22px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px #0000000d;
+        }
+
+        .topbar a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #64748b;
+        }
+
+        /* 功能區塊 */
+        .section-title {
+            margin: 28px 0 16px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px #0000000a;
+        }
+
+        .card h3 {
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 12px 22px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #result {
+            margin-top: 18px;
+        }
+
+        /* 一般停車服務 */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000a;
+        }
+
+        .service-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .service-card a {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 10px 18px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .service-card a:hover {
+            background: #1d4ed8;
+        }
+
+        .service-card input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .service-card button {
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 800px) {
+            .sidebar {
+                width: 190px;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .content {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- 左側管理功能 -->
+    <aside class="sidebar">
+
+    <h2>智慧停車管理系統</h2>
+
+    <div class="sidebar-section">
+        <h3>停車場管理</h3>
+
+        <a href="/parking-records">停車紀錄管理</a>
+        <a href="/vehicle-management">車輛管理</a>
+        <a href="/rate-management">費率管理</a>
+    </div>
+
+    <div class="sidebar-section">
+        <h3>系統管理</h3>
+
+        <a href="/login/admin">系統帳號管理員登入</a>
+    </div>
+
+</aside>
+
+    <!-- 右側首頁內容 -->
+    <div class="main-content">
+
+        <header class="topbar">
+            <h2>智慧型車牌辨識系統</h2>
+            <a href="/">返回一般使用者首頁</a>
+        </header>
+
+        <main class="content">
+
+            <section class="welcome">
+                <h2>歡迎使用停車場管理系統</h2>
+                <p>您可以在此進行車輛進場辨識、停車費查詢及線上繳費。</p>
+            </section>
+
+            <!-- 車牌辨識 -->
+            <h3 class="section-title">車輛進場辨識</h3>
+
+            <div class="card">
+
+                <h3>車牌辨識／人工輸入</h3>
+
+                <div class="form-group">
+                    <label>車牌號碼</label>
+
+                    <input
+                        type="text"
+                        id="plate_number"
+                        placeholder="例如：ABC-1234"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>車輛類型</label>
+
+                    <select id="vehicle_type">
+                        <option value="汽車">汽車</option>
+                        <option value="機車">機車</option>
+                    </select>
+                </div>
+
+                <button onclick="recognizeVehicle()">
+                    開始辨識
+                </button>
+
+                <div id="result"></div>
+
+            </div>
+
+            <!-- 一般停車服務 -->
+            <h3 class="section-title">停車服務功能</h3>
+
+            <div class="service-grid">
+
+    <!-- 查詢停車費 -->
+    <div class="service-card">
+        <h3>查詢停車費</h3>
+        <p>輸入車牌號碼，查詢目前停車費用。</p>
+
+        <form action="/parking-fee" method="GET">
+            <input
+                type="text"
+                name="plate_number"
+                placeholder="例如：ABC-1234"
+                required
+            >
+
+            <button type="submit">查詢停車費</button>
+        </form>
+    </div>
+
+    <!-- 線上繳費 -->
+    <div class="service-card">
+        <h3>線上繳費</h3>
+        <p>輸入車牌號碼，查詢待繳費用並完成繳費。</p>
+
+        <form action="/payment" method="GET">
+            <input
+                type="text"
+                name="plate_number"
+                placeholder="例如：ABC-1234"
+                required
+            >
+
+            <button type="submit">前往繳費</button>
+        </form>
+    </div>
+
+    <!-- 查詢繳費紀錄 -->
+    <div class="service-card">
+        <h3>查詢繳費紀錄</h3>
+        <p>輸入車牌號碼，查看過去的付款紀錄。</p>
+
+        <form action="/payment-history" method="GET">
+            <input
+                type="text"
+                name="plate_number"
+                placeholder="例如：ABC-1234"
+                required
+            >
+
+            <button type="submit">查看紀錄</button>
+        </form>
+    </div>
+
+</div>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="/static/js/vehicle.js"></script>
+
+</body>
+</html>

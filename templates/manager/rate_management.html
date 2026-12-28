@@ -1,0 +1,405 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>停車費率管理 - 智慧停車系統</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Microsoft JhengHei", sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* 左側導覽列 */
+        .sidebar {
+            width: 245px;
+            background: #172554;
+            color: white;
+            padding: 28px 18px;
+            flex-shrink: 0;
+        }
+
+        .sidebar h2 {
+            font-size: 21px;
+            line-height: 1.5;
+            margin-bottom: 35px;
+        }
+
+        .sidebar h3 {
+            font-size: 15px;
+            margin: 20px 12px 12px;
+            color: #93c5fd;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 14px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* 主要內容 */
+        .main-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topbar {
+            background: white;
+            padding: 22px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px #0000000d;
+        }
+
+        .topbar a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-header h2 {
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #64748b;
+        }
+
+        /* 卡片 */
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px #0000000a;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        /* 費率表單 */
+        #rateForm {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+            background: white;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #rateForm button {
+            grid-column: 1 / -1;
+            justify-self: start;
+        }
+
+        #message {
+            margin-top: 15px;
+            color: #475569;
+        }
+
+        /* 費率列表 */
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .list-header h3 {
+            margin: 0;
+        }
+
+        #rateResult {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        #rateResult table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        #rateResult th {
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 14px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        #rateResult td {
+            padding: 14px;
+            border-bottom: 1px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        /* 費率列表操作欄 */
+#rateResult th:last-child,
+#rateResult td:last-child {
+    min-width: 190px;
+    width: 190px;
+    white-space: normal;
+}
+
+/* 操作欄按鈕 */
+#rateResult td:last-child button {
+    display: inline-block;
+    margin: 3px;
+    padding: 8px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+        #rateResult tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        @media (max-width: 800px) {
+            .sidebar {
+                width: 190px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .content {
+                padding: 18px;
+            }
+
+            .topbar {
+                padding: 18px;
+            }
+
+            #rateForm {
+                grid-template-columns: 1fr;
+            }
+
+            .list-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- 左側導覽列 -->
+    <aside class="sidebar">
+
+        <h2>智慧停車管理系統</h2>
+
+        <div class="sidebar-section">
+            <h3>停車場管理</h3>
+
+            <a href="/parking-records">停車紀錄管理</a>
+            <a href="/vehicle-management">車輛管理</a>
+            <a href="/rate-management" class="active">費率管理</a>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>系統管理</h3>
+
+            <a href="/login/admin">系統帳號管理</a>
+        </div>
+
+    </aside>
+
+    <!-- 右側主要內容 -->
+    <div class="main-content">
+
+        <header class="topbar">
+            <h2>智慧型車牌辨識系統</h2>
+            <a href="#" id="logoutBtn">登出</a>
+        </header>
+
+        <main class="content">
+
+            <section class="page-header">
+                <h2>停車費率管理</h2>
+                <p>管理者可以查詢、新增及啟用停車費率，設定停車收費規則。</p>
+            </section>
+
+            <!-- 新增費率 -->
+            <section class="card">
+
+                <h3>新增停車費率</h3>
+
+                <form id="rateForm">
+
+                    <div class="form-group">
+                        <label for="hourly_rate">每小時費率（元）</label>
+                        <input
+                            type="number"
+                            id="hourly_rate"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="free_minutes">免費停車時間（分鐘）</label>
+                        <input
+                            type="number"
+                            id="free_minutes"
+                            min="0"
+                            step="1"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="daily_cap">每日最高收費（元）</label>
+                        <input
+                            type="number"
+                            id="daily_cap"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="effective_from">生效日期</label>
+                        <input
+                            type="date"
+                            id="effective_from"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="effective_to">失效日期（可不填）</label>
+                        <input
+                            type="date"
+                            id="effective_to"
+                        >
+                    </div>
+
+                    <button type="submit">＋ 新增費率</button>
+
+                </form>
+
+                <p id="message"></p>
+
+            </section>
+
+            <!-- 費率列表 -->
+            <section class="card">
+
+                <div class="list-header">
+                    <h3>停車費率列表</h3>
+
+                    <button id="refreshBtn">
+                        ↻ 重新整理
+                    </button>
+                </div>
+
+                <div id="rateResult"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/rate_management.js') }}"></script>
+
+<script>
+document.getElementById("logoutBtn").addEventListener("click", async function(e) {
+    e.preventDefault();
+
+    const response = await fetch("/api/logout", {
+        method: "POST"
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+        window.location.href = "/login/manager";
+    } else {
+        alert("登出失敗，請稍後再試");
+    }
+});
+</script>
+
+</body>
+</html>
+```

@@ -1,0 +1,956 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>使用者管理｜智慧停車管理系統</title>
+
+    <style>
+        * 
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* 整體版面 */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 左側側邊欄 */
+.sidebar {
+    width: 245px;
+    background: #173b68;
+    color: white;
+    padding: 25px 16px;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: bold;
+    padding: 8px;
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+.sidebar-title {
+    color: #a9c4e8;
+    font-size: 12px;
+    margin: 20px 10px 10px;
+}
+
+.nav-link {
+    display: block;
+    padding: 13px 14px;
+    margin: 6px 0;
+    border-radius: 8px;
+    color: #e2eaf5;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #2d5c91;
+    color: white;
+}
+
+/* 右側主畫面 */
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* 頂部導覽列 */
+.topbar {
+    background: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.topbar h1 {
+    font-size: 21px;
+    margin: 0;
+    color: #173b68;
+}
+
+.logout-button {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* 內容區 */
+.content {
+    padding: 30px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.page-description {
+    color: #64748b;
+    margin: 0 0 25px;
+    font-size: 14px;
+}
+
+/* 統計卡片 */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    border-left: 4px solid #2563eb;
+}
+
+.stat-card.green {
+    border-left-color: #16a34a;
+}
+
+.stat-card.red {
+    border-left-color: #dc2626;
+}
+
+.stat-title {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.stat-number {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 10px;
+    color: #173b68;
+}
+
+/* 內容卡片 */
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #173b68;
+    font-size: 19px;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+input, select {
+    padding: 11px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    background: white;
+}
+
+input {
+    flex: 1;
+    min-width: 150px;
+}
+
+select {
+    min-width: 140px;
+}
+
+/* 按鈕 */
+button {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 2px;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.primary {
+    background: #2563eb;
+    color: white;
+}
+
+.secondary {
+    background: #64748b;
+    color: white;
+}
+
+.danger {
+    background: #dc2626;
+    color: white;
+}
+
+.success {
+    background: #16a34a;
+    color: white;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 表格 */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th, td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: #eff6ff;
+    color: #24466f;
+    font-weight: bold;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+.status-active {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+.status-disabled {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+#message {
+    margin-bottom: 18px;
+    font-weight: bold;
+}
+
+.empty {
+    text-align: center;
+    color: #64748b;
+    padding: 30px;
+}
+
+small {
+    color: #64748b;
+}
+
+/* 手機版 */
+@media (max-width: 800px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .content {
+        padding: 18px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .logo {
+        margin-bottom: 10px;
+    }
+
+    .topbar {
+        padding: 16px;
+    }
+
+    .topbar h1 {
+        font-size: 17px;
+    }
+
+    .content {
+        padding: 14px;
+    }
+
+    .card {
+        padding: 17px;
+    }
+}
+
+    </style>
+</head>
+
+
+<body>
+
+<div class="dashboard">
+
+    <!-- 左側導覽列 -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            🚗 智慧停車管理系統
+            <div style="font-size:12px;font-weight:normal;color:#a9c4e8;">
+                ADMIN SYSTEM
+            </div>
+        </div>
+
+        <div class="sidebar-title">系統管理</div>
+
+        <a href="/user-management" class="nav-link active">
+            👥 使用者管理
+        </a>
+
+        <div class="sidebar-title">帳號資訊</div>
+
+        <div style="padding:12px;color:#dbeafe;font-size:13px;">
+            系統管理員
+        </div>
+
+    </aside>
+
+
+    <!-- 右側主要內容 -->
+    <div class="main-content">
+
+        <!-- 頂部導覽列 -->
+        <header class="topbar">
+
+            <h1>使用者管理後台</h1>
+
+            <button class="logout-button" onclick="logout()">
+                登出
+            </button>
+
+        </header>
+
+
+        <main class="content">
+
+            <p class="page-description">
+                管理系統帳號、使用者角色及帳號狀態。
+            </p>
+
+            <p id="message" role="status"></p>
+
+
+            <!-- 統計卡片 -->
+            <section class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-title">使用者總數</div>
+                    <div class="stat-number" id="totalUsers">0</div>
+                </div>
+
+                <div class="stat-card green">
+                    <div class="stat-title">啟用帳號</div>
+                    <div class="stat-number" id="activeUsers">0</div>
+                </div>
+
+                <div class="stat-card red">
+                    <div class="stat-title">停用帳號</div>
+                    <div class="stat-number" id="disabledUsers">0</div>
+                </div>
+
+            </section>
+
+
+            <!-- 新增使用者 -->
+            <section class="card">
+
+                <h2>＋ 新增使用者</h2>
+
+                <div class="form-row">
+
+                    <input
+                        type="text"
+                        id="newUsername"
+                        placeholder="請輸入使用者帳號"
+                    >
+
+                    <input
+                        type="password"
+                        id="newPassword"
+                        placeholder="請輸入使用者密碼"
+                    >
+
+                    <select id="newRole">
+                        <option value="">請選擇角色</option>
+                    </select>
+
+                    <button class="primary" onclick="addUser()">
+                        新增使用者
+                    </button>
+
+                </div>
+
+                <small>
+                    帳號至少 4 個字元，密碼至少 8 個字元。
+                </small>
+
+            </section>
+
+
+            <!-- 使用者清單 -->
+            <section class="card">
+
+                <h2>使用者清單</h2>
+
+                <div class="form-row">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="🔍 搜尋使用者帳號"
+                        oninput="renderUsers()"
+                    >
+
+                    <button class="secondary" onclick="loadUsers()">
+                        ↻ 重新整理
+                    </button>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>使用者 ID</th>
+                                <th>帳號</th>
+                                <th>角色</th>
+                                <th>狀態</th>
+                                <th>建立時間</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="userTable">
+
+                            <tr>
+                                <td colspan="6" class="empty">
+                                    載入中...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+</body>
+
+
+<script>
+    let users = [];
+    let roles = [];
+
+    const message = document.getElementById("message");
+
+    // 顯示訊息
+    function showMessage(text, success = true) {
+        message.textContent = text;
+        message.style.color = success ? "#16a34a" : "#dc2626";
+    }
+
+    // 呼叫 API
+    async function apiRequest(url, method = "GET", body = null) {
+        const options = {
+            method: method,
+            credentials: "same-origin",
+            headers: {}
+        };
+
+        if (body !== null) {
+            options.headers["Content-Type"] = "application/json";
+            options.body = JSON.stringify(body);
+        }
+
+        const response = await fetch(url, options);
+
+        const result = await response.json();
+
+        if (response.status === 401) {
+            window.location.href = "/login";
+            throw new Error("登入已失效，請重新登入");
+        }
+
+        if (response.status === 403) {
+            throw new Error("權限不足，無法執行此操作");
+        }
+
+        if (!response.ok || result.success === false) {
+            throw new Error(result.message || "操作失敗");
+        }
+
+        return result;
+    }
+
+    // 確認登入身分
+    async function checkAdmin() {
+        const result = await apiRequest("/api/session");
+
+        if (
+            !result.logged_in ||
+            result.user.role_name !== "admin"
+        ) {
+            window.location.href = "/login";
+            return false;
+        }
+
+        return true;
+    }
+
+    
+    
+    // 載入角色
+    async function loadRoles() {
+        const result = await apiRequest("/api/roles");
+
+        // 後端回傳的角色資料位於 data
+        roles = result.roles || result.data || [];
+
+        const select = document.getElementById("newRole");
+
+        // 清空原有選項，避免重複加入
+        select.innerHTML = '<option value="">請選擇角色</option>';
+
+        roles
+            .filter(role => role.role_name !== "driver")
+            .forEach(role => {
+            const option = document.createElement("option");
+
+            option.value = role.role_id;
+
+            // 顯示中文角色名稱
+            const roleNames = {
+                
+                manager: "停車場管理員",
+                admin: "系統管理員"
+            };
+
+            option.textContent =
+                roleNames[role.role_name] || role.role_name;
+
+            select.appendChild(option);
+        });
+    }
+
+
+    // 載入使用者
+    async function loadUsers() {
+    try {
+        const result = await apiRequest("/api/users");
+
+        users = result.users || result.data || [];
+
+        // 更新統計卡片
+        updateUserStats();
+
+        // 更新使用者清單
+        renderUsers();
+
+    } catch (error) {
+        showMessage(error.message, false);
+    }
+}
+
+    // 更新使用者統計
+function updateUserStats() {
+
+    // 使用者總數
+    const total = users.length;
+
+    // 啟用帳號數量
+    const active = users.filter(
+        user => user.status === "ACTIVE"
+    ).length;
+
+    // 停用帳號數量
+    const disabled = users.filter(
+        user => user.status !== "ACTIVE"
+    ).length;
+
+    document.getElementById("totalUsers").textContent = total;
+    document.getElementById("activeUsers").textContent = active;
+    document.getElementById("disabledUsers").textContent = disabled;
+}
+
+    
+// 顯示使用者清單
+function renderUsers() {
+    const table = document.getElementById("userTable");
+
+    const keyword = document
+        .getElementById("searchInput")
+        .value.trim()
+        .toLowerCase();
+
+    const filteredUsers = users.filter(user =>
+        String(user.username).toLowerCase().includes(keyword)
+    );
+
+    table.innerHTML = "";
+
+    if (filteredUsers.length === 0) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">
+                    沒有找到使用者
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    filteredUsers.forEach(user => {
+        const row = document.createElement("tr");
+
+        // 使用者 ID
+        const idCell = document.createElement("td");
+        idCell.textContent = user.user_id;
+
+        // 使用者帳號
+        const usernameCell = document.createElement("td");
+        usernameCell.textContent = user.username;
+
+        // 角色選單
+        const roleCell = document.createElement("td");
+        const roleSelect = document.createElement("select");
+
+        roles
+            .filter(role => role.role_name !== "driver")
+            .forEach(role => {
+                const option = document.createElement("option");
+                option.value = role.role_id;
+
+                const roleNames = {
+                    manager: "停車場管理員",
+                    admin: "系統管理員"
+                };
+
+                option.textContent =
+                    roleNames[role.role_name] || role.role_name;
+
+                option.selected =
+                    Number(user.role_id) === Number(role.role_id);
+
+                roleSelect.appendChild(option);
+            });
+
+        roleCell.appendChild(roleSelect);
+
+        // 帳號狀態
+        const statusCell = document.createElement("td");
+        const statusBadge = document.createElement("span");
+
+        statusBadge.textContent =
+            user.status === "ACTIVE" ? "● 啟用中" : "● 已停用";
+
+        statusBadge.style.fontWeight = "bold";
+        statusBadge.style.color =
+            user.status === "ACTIVE" ? "#16a34a" : "#dc2626";
+
+        statusCell.appendChild(statusBadge);
+
+        // 建立時間
+        const createdCell = document.createElement("td");
+        createdCell.textContent = user.created_at || "-";
+
+        // 操作按鈕
+        const actionCell = document.createElement("td");
+
+        const roleButton = document.createElement("button");
+        roleButton.className = "primary";
+        roleButton.textContent = "修改角色";
+        roleButton.onclick = () =>
+            updateRole(user.user_id, roleSelect.value);
+
+        const statusButton = document.createElement("button");
+        statusButton.className =
+            user.status === "ACTIVE" ? "danger" : "success";
+
+        statusButton.textContent =
+            user.status === "ACTIVE" ? "停用" : "啟用";
+
+        statusButton.onclick = () =>
+            updateStatus(
+                user.user_id,
+                user.status === "ACTIVE" ? "DISABLED" : "ACTIVE"
+            );
+
+        const passwordButton = document.createElement("button");
+        passwordButton.className = "secondary";
+        passwordButton.textContent = "修改密碼";
+        passwordButton.onclick = () =>
+            updatePassword(user.user_id);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "danger";
+        deleteButton.textContent = "永久刪除";
+        deleteButton.onclick = () =>
+            deleteUser(user.user_id, user.username);
+
+        actionCell.append(
+            roleButton,
+            statusButton,
+            passwordButton,
+            deleteButton
+        );
+
+        row.append(
+            idCell,
+            usernameCell,
+            roleCell,
+            statusCell,
+            createdCell,
+            actionCell
+        );
+
+        table.appendChild(row);
+    });
+}
+
+
+    // 新增使用者
+    async function addUser() {
+        const username =
+            document.getElementById("newUsername").value.trim();
+
+        const password =
+            document.getElementById("newPassword").value;
+
+        const role_id =
+            document.getElementById("newRole").value;
+
+        if (!username || !password || !role_id) {
+            showMessage("請完整填寫新增使用者資料", false);
+            return;
+        }
+
+        try {
+            const result = await apiRequest(
+                "/api/users",
+                "POST",
+                {
+                    username,
+                    password,
+                    role_id: Number(role_id)
+                }
+            );
+
+            showMessage(result.message || "使用者新增成功");
+
+            document.getElementById("newUsername").value = "";
+            document.getElementById("newPassword").value = "";
+            document.getElementById("newRole").value = "";
+
+            await loadUsers();
+
+        } catch (error) {
+            showMessage(error.message, false);
+        }
+    }
+
+    // 修改角色
+    async function updateRole(userId, roleId) {
+        if (!confirm("確定要修改這位使用者的角色嗎？")) {
+            return;
+        }
+
+        try {
+            const result = await apiRequest(
+                `/api/users/${userId}/role`,
+                "PUT",
+                {
+                    role_id: Number(roleId)
+                }
+            );
+
+            showMessage(result.message || "角色修改成功");
+
+            await loadUsers();
+
+        } catch (error) {
+            showMessage(error.message, false);
+        }
+    }
+
+    // 啟用或停用使用者
+    async function updateStatus(userId, status) {
+        if (!confirm(`確定要將使用者狀態修改為 ${status} 嗎？`)) {
+            return;
+        }
+
+        try {
+            const result = await apiRequest(
+                `/api/users/${userId}/status`,
+                "PUT",
+                { status }
+            );
+
+            showMessage(result.message || "使用者狀態修改成功");
+
+            await loadUsers();
+
+        } catch (error) {
+            showMessage(error.message, false);
+        }
+    }
+
+    // 修改密碼
+    async function updatePassword(userId) {
+        const newPassword = prompt("請輸入新的密碼（至少 8 個字元）：");
+
+        if (newPassword === null) {
+            return;
+        }
+
+        if (newPassword.length < 8) {
+            showMessage("密碼至少需要 8 個字元", false);
+            return;
+        }
+
+        try {
+            const result = await apiRequest(
+                `/api/users/${userId}/password`,
+                "PUT",
+                {
+                    new_password: newPassword
+                }
+            );
+
+            showMessage(result.message || "密碼修改成功");
+
+        } catch (error) {
+            showMessage(error.message, false);
+        }
+    }
+
+    // 永久刪除使用者
+async function deleteUser(userId, username) {
+
+    // 第一次確認
+    const confirmed = confirm(
+        `確定要永久刪除使用者「${username}」嗎？\n\n此操作無法復原！`
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    // 第二次確認
+    const doubleConfirmed = confirm(
+        `請再次確認：真的要永久刪除「${username}」嗎？`
+    );
+
+    if (!doubleConfirmed) {
+        return;
+    }
+
+    try {
+        const result = await apiRequest(
+            `/api/users/${userId}`,
+            "DELETE"
+        );
+
+        showMessage(result.message || "使用者已永久刪除");
+
+        // 重新載入使用者清單
+        await loadUsers();
+
+    } catch (error) {
+        showMessage(error.message, false);
+    }
+}
+
+    // 登出
+    async function logout() {
+        try {
+            await apiRequest("/api/logout", "POST");
+
+            window.location.href = "/login";
+
+        } catch (error) {
+            showMessage(error.message, false);
+        }
+    }
+
+    // 初始化
+    async function init() {
+        try {
+            const isAdmin = await checkAdmin();
+
+            if (!isAdmin) {
+                return;
+            }
+
+            await loadRoles();
+            await loadUsers();
+
+        } catch (error) {
+            showMessage(error.message, false);
+        }
+    }
+
+    init();
+</script>
+
+</body>
+</html>

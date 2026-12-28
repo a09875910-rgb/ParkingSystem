@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>線上繳費 - 停車管理系統</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>線上繳費</h1>
+        <p>請輸入車牌號碼，查詢目前尚未繳費的停車紀錄。</p>
+
+        <div class="payment-section">
+
+            <div class="form-group">
+                <label for="plateNumber">車牌號碼</label>
+                <input
+                    type="text"
+                    id="plateNumber"
+                    placeholder="例如：ABC-1234"
+                >
+            </div>
+
+            <button id="searchBtn">查詢停車費</button>
+
+            <p id="searchMessage"></p>
+
+            <div id="paymentInfo" style="display: none;">
+
+                <hr>
+
+                <h2>停車費用明細</h2>
+
+                <p>
+                    車牌號碼：
+                    <span id="resultPlate"></span>
+                </p>
+
+                <p>
+                    停車紀錄編號：
+                    <span id="recordId"></span>
+                </p>
+
+                <p>
+                    進場時間：
+                    <span id="entryTime"></span>
+                </p>
+
+                <h2>
+                    應繳金額：
+                    NT$ <span id="amount"></span>
+                </h2>
+
+                <hr>
+
+                <h3>選擇付款方式</h3>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="信用卡"
+                        checked
+                    >
+                    信用卡（模擬）
+                </label>
+
+                <br>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="現金"
+                    >
+                    現金（模擬）
+                </label>
+
+                <br><br>
+
+                <button id="payBtn">確認付款</button>
+
+            </div>
+
+            <div id="paymentResult"></div>
+
+        </div>
+
+        <br>
+
+        <a href="/">返回首頁</a>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/payment.js') }}"></script>
+
+    <script>
+    // 讀取網址中的車牌號碼
+    const params = new URLSearchParams(window.location.search);
+    const plateNumber = params.get("plate_number");
+
+    if (plateNumber) {
+        // 自動填入車牌
+        document.getElementById("plateNumber").value = plateNumber;
+
+        // 自動觸發查詢按鈕
+        document.getElementById("searchBtn").click();
+    }
+</script>
+
+</body>
+</html>
